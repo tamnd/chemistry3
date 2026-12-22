@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Chemistry 3.0</title>
+  <style>
+    .bg { fill: #0f2b2b; } .g { stroke: #f4f1ea; } .l { fill: #7ccfcb; } .b { fill: #0f2b2b; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #dff0ee; } .g { stroke: #123534; } .l { fill: #0f6868; } .b { fill: #dff0ee; } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <!-- A flask with a teal liquid and two bubbles. -->
+  <path class="l" d="M22.6,37 L41.4,37 L48.2,49 Q49.6,52.5 46,52.5 L18,52.5 Q14.4,52.5 15.8,49 Z"/>
+  <circle class="b" cx="28" cy="45.5" r="2.8"/>
+  <circle class="b" cx="36.5" cy="42" r="2"/>
+  <path class="g" d="M24.5,11.5 L39.5,11.5 M27,12 L27,28 L14.6,48.6 Q12.6,54 18,54 L46,54 Q51.4,54 49.4,48.6 L37,28 L37,12" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
