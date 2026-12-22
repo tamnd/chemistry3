@@ -291,11 +291,13 @@
         <details class="lean">
           <summary>Lean</summary>
 <pre><code><span class="tok-a">@[book "law:fas-half-life"]</span>
-<span class="tok-k">theorem</span> Chemistry3.P2.half_life {k : ℝ} (c₀ t : ℝ) (hk : 0 &lt; k) :
-    c₀ * exp (-k * (t + log 2 / k)) = c₀ * exp (-k * t) / 2 := by
-  have h : -k * (t + log 2 / k) = -k * t - log 2 := by field_simp; ring
-  rw [h, exp_sub, exp_log two_pos, mul_div_assoc]</code></pre>
-          <p>Phát biểu Lean nói rằng nồng độ ở thời điểm <span class="tex">t + (\ln 2)/k</span> bằng một nửa nồng độ ở thời điểm <span class="tex">t</span>. Điều này đúng với mọi giá trị đầu <code>c₀</code> và mọi thời điểm <code>t</code>, với một điều kiện duy nhất <code>0 &lt; k</code>: chất đó phải phản ứng.</p>
+<span class="tok-k">theorem</span> Chemistry3.P2.firstOrder_half_life {k : ℝ} {A : ℝ → ℝ} (hk : 0 &lt; k)
+    (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
+    A (t + log 2 / k) = A t / 2 := by
+  have hA := firstOrder_iff.mp ⟨h, rfl⟩
+  have hl : 0 ≤ log 2 / k := div_nonneg (log_nonneg one_le_two) hk.le
+  rw [hA _ (add_nonneg ht hl), hA t ht, half_life _ _ hk]</code></pre>
+          <p>Trong phát biểu Lean, <code>A t</code> là nồng độ ở thời điểm <code>t</code>. Phát biểu nói rằng nồng độ ở thời điểm <span class="tex">t + (\ln 2)/k</span> bằng một nửa nồng độ ở thời điểm <span class="tex">t</span>, với mọi <code>t</code> kể từ lúc bắt đầu. Nó dựa trên hai giả thiết. Thứ nhất là <code>0 &lt; k</code>: chất đó phải phản ứng. Thứ hai là <code>OrderLaw k 1 (Ici 0) A</code>, tức phương trình tốc độ phản ứng bậc một: ở mỗi thời điểm kể từ lúc bắt đầu, <code>A</code> thay đổi với tốc độ <span class="tex">-k\,A</span>. Công thức với <span class="tex">e^{-kt}</span> không phải là giả thiết. Lean chứng minh nó từ phương trình tốc độ phản ứng trong <code>firstOrder_iff</code>.</p>
         </details>
       </div>
       <div class="proof">
