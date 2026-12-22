@@ -8,7 +8,7 @@ Chemistry 3.0 is a handbook of all of chemistry, from the kitchen to current res
 
 | Path | Contents |
 | --- | --- |
-| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html` and `vi/404.html` (the page for a URL with no file), `css/chemistry3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), the fonts, the favicon, `robots.txt`, `sitemap.xml` and `_headers`. |
+| `shell/` | The hand-written part of the site: `index.html` (the home page, a shelf of the books), `map/index.html` (the shelves, the levels and the reading paths), `about/index.html` (who the handbook is for, how a volume works, the author), `vi/` (the same pages in Vietnamese), `404.html` and `vi/404.html` (the page for a URL with no file), `css/chemistry3.css`, `css/read.css` (the pages of the volumes), `js/theme.js` (the light and dark switch), the fonts, the favicon, `robots.txt` and `_headers`. The site map `sitemap.xml` is not here: `chb site build` writes it from the pages. |
 | `shell/layout/` | `page.html`, the template of the generated pages of the volumes. The build does not copy it to the site. |
 | `wrangler.jsonc` | The Worker `chemistry3`: the folder of static assets, the 404 page and the domain chemistry3.tamnd.com. |
 | `.github/workflows/check.yml` | Installs chemistry3-agent and runs the build with its checks. |
