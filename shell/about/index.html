@@ -210,7 +210,7 @@
     <p>The books are complete enough to learn from by yourself, but most people learn faster with others. A good rhythm is one chapter a week with a friend or a small group. Do the home experiment of the chapter together: one person can pour while the other watches the clock, and a group can compare its numbers.</p>
     <p>Explain what you read. If you can tell a friend why a warm glass of water dissolves a tablet faster than a cold one, you understand the idea. If you get stuck halfway, you have found the step to read again. Each chapter ends with a summary, a table of its quantities and their units, and questions to talk about, which help you tell the whole story of the chapter in a few minutes.</p>
     <aside class="side"><p>The <code>l</code> in the address stands for label. The label of a law stays the same when a new edition gives the law another number.</p></aside>
-    <p>Share exact places. Each law, experiment and exercise will have a permanent address on this site, such as <code>/l/law:fas-half-life</code>, so a question in a chat or a forum can point at the exact statement. When a step of a derivation is not clear, open its Lean box and look at the steps that the machine checked. When you find an error in the book, tell us in the issues of <a href="https://github.com/tamnd/chemistry3-handbook/issues">chemistry3-handbook</a>.</p>
+    <p>Share exact places. Each law, derivation, experiment and exercise has its own address on this site. For example, <a href="/read/p2/how-fast/the-shape-of-the-curve/#der-fas-half-life">this link</a> opens the derivation of the half-life in volume P2. A question in a chat or a forum can thus point at the exact statement. When a step of a derivation is not clear, open its Lean box and look at the steps that the machine checked. When you find an error in the book, tell us in the issues of <a href="https://github.com/tamnd/chemistry3-handbook/issues">chemistry3-handbook</a>.</p>
   </div>
 </section>
 
@@ -286,11 +286,11 @@
     <div class="specimen" role="group" aria-label="From a sample page">
       <p class="specimen-tag">From a sample page</p>
       <div class="thm">
-        <p><span class="thm-label">Law 6.3</span> (half-life of a first-order reaction). <em>A substance reacts by a first-order law with the rate constant <span class="tex">k</span>, so that <span class="tex">c(t) = c_0\,e^{-kt}</span>. Then, whatever the start, half of what is left disappears in each time</em></p>
+        <p><span class="thm-label">Derivation</span> (half-life of a first-order reaction). <em>A substance reacts by a first-order law with the rate constant <span class="tex">k</span>, so that <span class="tex">c(t) = c_0\,e^{-kt}</span>. Then, whatever the start, half of what is left disappears in each time</em></p>
         <div class="tex-d">T_{1/2} = \frac{\ln 2}{k}.</div>
         <details class="lean">
           <summary>Lean</summary>
-<pre><code><span class="tok-a">@[book "law:fas-half-life"]</span>
+<pre><code><span class="tok-a">@[book "der:fas-half-life"]</span>
 <span class="tok-k">theorem</span> Chemistry3.P2.firstOrder_half_life {k : ℝ} {A : ℝ → ℝ} (hk : 0 &lt; k)
     (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
     A (t + log 2 / k) = A t / 2 := by
@@ -310,7 +310,7 @@
           <p>One eighth is <span class="tex">(1/2)^3</span>, so it takes three half-lives. One half-life is <span class="tex">\ln 2/0.00203 = 341</span> minutes, and three are 1,024 minutes, about 17 hours.</p>
         </details>
       </div>
-      <p class="specimen-note">Open the Lean box and the solution: in the book they open in place, like this. The text above is a sample, not the final text of P2.</p>
+      <p class="specimen-note">Open the Lean box and the solution: in the book they open in place, like this. The text above is a sample. Volume P2 has <a href="/read/p2/how-fast/the-shape-of-the-curve/#der-fas-half-life">the full derivation</a>.</p>
     </div>
 
     <dl class="ladder">
