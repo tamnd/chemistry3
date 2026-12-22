@@ -291,11 +291,13 @@
         <details class="lean">
           <summary>Lean</summary>
 <pre><code><span class="tok-a">@[book "law:fas-half-life"]</span>
-<span class="tok-k">theorem</span> Chemistry3.P2.half_life {k : ℝ} (c₀ t : ℝ) (hk : 0 &lt; k) :
-    c₀ * exp (-k * (t + log 2 / k)) = c₀ * exp (-k * t) / 2 := by
-  have h : -k * (t + log 2 / k) = -k * t - log 2 := by field_simp; ring
-  rw [h, exp_sub, exp_log two_pos, mul_div_assoc]</code></pre>
-          <p>The Lean statement says that the concentration at the time <span class="tex">t + (\ln 2)/k</span> is half of the concentration at the time <span class="tex">t</span>. It holds for every start <code>c₀</code> and every time <code>t</code>, with the one condition <code>0 &lt; k</code>: the substance must react.</p>
+<span class="tok-k">theorem</span> Chemistry3.P2.firstOrder_half_life {k : ℝ} {A : ℝ → ℝ} (hk : 0 &lt; k)
+    (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
+    A (t + log 2 / k) = A t / 2 := by
+  have hA := firstOrder_iff.mp ⟨h, rfl⟩
+  have hl : 0 ≤ log 2 / k := div_nonneg (log_nonneg one_le_two) hk.le
+  rw [hA _ (add_nonneg ht hl), hA t ht, half_life _ _ hk]</code></pre>
+          <p>In the Lean statement <code>A t</code> is the concentration at the time <code>t</code>. It says that the concentration at the time <span class="tex">t + (\ln 2)/k</span> is half of the concentration at the time <span class="tex">t</span>, for every <code>t</code> from the start on. It takes two things as given. The first is <code>0 &lt; k</code>: the substance must react. The second is <code>OrderLaw k 1 (Ici 0) A</code>, the rate law of the first order: at each time from the start on, <code>A</code> changes at the rate <span class="tex">-k\,A</span>. The formula with <span class="tex">e^{-kt}</span> is not taken as given. Lean proves it from the rate law in <code>firstOrder_iff</code>.</p>
         </details>
       </div>
       <div class="proof">
