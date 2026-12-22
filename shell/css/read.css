@@ -181,6 +181,8 @@ pre.lean code { background: none; padding: 0; }
 .fig-src:hover { color: var(--ink-2); text-decoration: underline; }
 .fig-missing { font-style: italic; color: var(--ink-3); }
 :root[data-theme="dark"] .prose .fig :is(img, .fig-img) { filter: invert(.92) hue-rotate(180deg); }
+/* The colours of a glass, a solution or a photograph are part of the result, so dark mode does not turn them. */
+:root[data-theme="dark"] .prose .fig [data-colours="real"] { filter: none; box-sizing: border-box; padding: .6rem; background: #f6f4ee; color: #1b1b1b; border-radius: 4px; }
 
 /* ------------------------------------------------------------ the end of a page */
 
