@@ -365,6 +365,8 @@ button, input { font: inherit; color: inherit; }
 .fig-svg .ref { fill: none; stroke: var(--ink-3); stroke-width: .9; stroke-dasharray: 3 3; }
 .fig-svg .path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 .fig-svg .num { font-size: 10px; fill: var(--ink-2); }
+/* A tick is a line. A figure may give the same class to the small text beside it. */
+.fig-svg text.tick { font-size: 10px; fill: var(--ink-2); stroke: none; }
 .fig-svg .dot { fill: var(--ink); }
 .fig-svg .dye { fill: var(--dye); }
 .fig-svg .gone { fill: var(--paper); stroke: var(--ink-3); stroke-width: .8; }
