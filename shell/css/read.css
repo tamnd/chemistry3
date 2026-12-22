@@ -242,6 +242,7 @@ pre.lean code { background: none; padding: 0; }
 .vol-page main > .toc-list a:hover { text-decoration: underline; }
 .vol-page main > .toc-list .num { color: var(--ink-3); }
 .vol-page main > .toc-list .toc-chapter > a { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); }
+.toc-state { display: block; margin-left: 2.75em; font-size: .8em; font-style: italic; color: var(--ink-3); }
 @media (min-width: 64rem) {
   .vol-page main > h2, .vol-page main > .toc-list { margin-left: calc(19rem + clamp(2rem, 5vw, 4.5rem)); }
   .vol-page .pager { margin-left: calc(19rem + clamp(2rem, 5vw, 4.5rem)); }
